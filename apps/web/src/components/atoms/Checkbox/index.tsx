@@ -13,9 +13,9 @@ export function Checkbox({ label, checked, onChange, id }: CheckboxProps) {
         type="checkbox"
         checked={checked}
         onChange={onChange}
-        className="w-4 h-4 rounded border-gray-600 bg-[#2A3444] accent-emerald-400 cursor-pointer"
+        className="w-4 h-4 rounded border-gray-600 bg-cinza-escuro accent-verde-destaque cursor-pointer"
       />
-      <label htmlFor={id} className="text-sm text-gray-300 cursor-pointer">
+      <label htmlFor={id} className="text-sm text-offwhite cursor-pointer">
         {label}
       </label>
     </div>

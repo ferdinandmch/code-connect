@@ -9,8 +9,8 @@ interface InputProps {
 
 export function Input({ label, type = 'text', placeholder, id, value, onChange }: InputProps) {
   return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-sm text-gray-200 font-medium">
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="text-lg text-offwhite">
         {label}
       </label>
       <input
@@ -19,7 +19,7 @@ export function Input({ label, type = 'text', placeholder, id, value, onChange }
         placeholder={placeholder}
         value={value}
         onChange={onChange}
-        className="px-3 py-2 rounded-lg bg-[#2A3444] border border-gray-600 text-gray-100 placeholder-gray-500 text-sm focus:outline-none focus:border-emerald-400 transition-colors"
+        className="px-4 py-2 rounded bg-cinza-medio text-cinza-escuro placeholder-cinza-escuro/60 text-sm focus:outline-none focus:ring-2 focus:ring-verde-destaque transition-colors w-full"
       />
     </div>
   )

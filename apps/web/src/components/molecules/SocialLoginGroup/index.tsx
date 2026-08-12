@@ -10,11 +10,13 @@ export function SocialLoginGroup() {
           iconSrc="/Github.png"
           iconAlt="GitHub"
           label="Github"
+          layout="vertical"
         />
         <SocialButton
           iconSrc="/Google.png"
           iconAlt="Google"
           label="Gmail"
+          layout="vertical"
         />
       </div>
     </div>

@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
+import { axe } from 'vitest-axe'
 import { LoginForm } from '.'
 
 describe('LoginForm', () => {
@@ -14,5 +15,14 @@ describe('LoginForm', () => {
     expect(screen.getByRole('button', { name: /login/i })).toBeInTheDocument()
     expect(screen.getByText('ou entre com outras contas')).toBeInTheDocument()
     expect(screen.getByText(/Crie seu cadastro/)).toBeInTheDocument()
+  })
+
+  it('has no WCAG 2 AA violations', async () => {
+    const { container } = render(
+      <MemoryRouter>
+        <LoginForm />
+      </MemoryRouter>
+    )
+    expect(await axe(container, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).toHaveNoViolations()
   })
 })

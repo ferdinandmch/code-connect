@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { axe } from 'vitest-axe'
 import { Checkbox } from '.'
 
 describe('Checkbox', () => {
@@ -19,5 +20,10 @@ describe('Checkbox', () => {
     render(<Checkbox id="remember" label="Lembrar-me" checked={false} onChange={onChange} />)
     await user.click(screen.getByRole('checkbox'))
     expect(onChange).toHaveBeenCalled()
+  })
+
+  it('has no WCAG 2 AA violations', async () => {
+    const { container } = render(<Checkbox id="remember" label="Lembrar-me" />)
+    expect(await axe(container, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).toHaveNoViolations()
   })
 })

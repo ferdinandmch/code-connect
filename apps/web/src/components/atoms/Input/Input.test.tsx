@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { axe } from 'vitest-axe'
 import { Input } from '.'
 
 describe('Input', () => {
@@ -19,5 +20,10 @@ describe('Input', () => {
     render(<Input id="email" label="Email" onChange={onChange} />)
     await user.type(screen.getByLabelText('Email'), 'a')
     expect(onChange).toHaveBeenCalled()
+  })
+
+  it('has no WCAG 2 AA violations', async () => {
+    const { container } = render(<Input id="email" label="Email" />)
+    expect(await axe(container, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).toHaveNoViolations()
   })
 })
