@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
+import { axe } from 'vitest-axe'
 import { LoginPage } from '.'
 
 describe('LoginPage', () => {
@@ -9,7 +10,16 @@ describe('LoginPage', () => {
         <LoginPage />
       </MemoryRouter>
     )
-    expect(screen.getByText('Login')).toBeInTheDocument()
-    expect(screen.getByAltText('Code Connect')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Login' })).toBeInTheDocument()
+    expect(screen.getAllByAltText('Code Connect').length).toBeGreaterThanOrEqual(1)
+  })
+
+  it('has no WCAG 2 AA violations', async () => {
+    const { container } = render(
+      <MemoryRouter>
+        <LoginPage />
+      </MemoryRouter>
+    )
+    expect(await axe(container, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).toHaveNoViolations()
   })
 })

@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
+import { axe } from 'vitest-axe'
 import { Link } from '.'
 
 describe('Link', () => {
@@ -20,5 +21,14 @@ describe('Link', () => {
     )
     const link = screen.getByText('Crie seu cadastro!')
     expect(link).toBeInTheDocument()
+  })
+
+  it('has no WCAG 2 AA violations', async () => {
+    const { container } = render(
+      <MemoryRouter>
+        <Link to="/test">Clique aqui</Link>
+      </MemoryRouter>
+    )
+    expect(await axe(container, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).toHaveNoViolations()
   })
 })
